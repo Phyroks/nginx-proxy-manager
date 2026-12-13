@@ -794,6 +794,9 @@
 	"streams.count": {
 		"defaultMessage": "{count} luồng TCP/UDP"
 	},
+	"streams.send-proxy-protocol": {
+		"defaultMessage": "Gửi giao thức PROXY đến máy chủ đích (TCP)"
+	},
 	"streams.tcp": {
 		"defaultMessage": "TCP"
 	},

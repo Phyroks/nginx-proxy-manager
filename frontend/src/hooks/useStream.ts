@@ -13,6 +13,7 @@ const fetchStream = (id: number | "new") => {
 			meta: {},
 			enabled: true,
 			enableProxyProtocol: false,
+			sendProxyProtocol: false,
 			certificateId: 0,
 		} as Stream);
 	}

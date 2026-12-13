@@ -223,6 +223,7 @@ export interface Stream {
 	meta: Record<string, any>;
 	enabled: boolean;
 	enableProxyProtocol: boolean;
+	sendProxyProtocol: boolean;
 	certificateId: number;
 	// Expansions:
 	owner?: User;

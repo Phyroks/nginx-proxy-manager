@@ -72,6 +72,7 @@ const StreamModal = EasyModal.create(({ id, visible, remove }: Props) => {
 							udpForwarding: data?.udpForwarding,
 							certificateId: data?.certificateId,
 							enableProxyProtocol: data?.enableProxyProtocol,
+							sendProxyProtocol: data?.sendProxyProtocol,
 							meta: data?.meta || {},
 						} as any
 					}
@@ -300,6 +301,34 @@ const StreamModal = EasyModal.create(({ id, visible, remove }: Props) => {
 																			<label className="form-check form-check-single form-switch">
 																				<input
 																					id="enableProxyProtocol"
+																					className="form-check-input"
+																					type="checkbox"
+																					name={field.name}
+																					checked={field.value}
+																					onChange={(e: any) => {
+																						setFieldValue(
+																							field.name,
+																							e.target.checked,
+																						);
+																					}}
+																				/>
+																			</label>
+																		)}
+																	</Field>
+																</span>
+															</label>
+														</div>
+														<div>
+															<label className="row" htmlFor="sendProxyProtocol">
+																<span className="col">
+																	<T id="streams.send-proxy-protocol" />
+																</span>
+																<span className="col-auto">
+																	<Field name="sendProxyProtocol" type="checkbox">
+																		{({ field }: any) => (
+																			<label className="form-check form-check-single form-switch">
+																				<input
+																					id="sendProxyProtocol"
 																					className="form-check-input"
 																					type="checkbox"
 																					name={field.name}

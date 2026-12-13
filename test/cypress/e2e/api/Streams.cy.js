@@ -124,7 +124,7 @@ describe('Streams', () => {
 			token: token,
 			path:  '/api/nginx/streams',
 			data:  {
-				incoming_port: 1502,
+				incoming_port: 1504,
 				forwarding_host: '127.0.0.1',
 				forwarding_port: 80,
 				certificate_id: 0,
@@ -141,6 +141,29 @@ describe('Streams', () => {
 			expect(data).to.have.property('tcp_forwarding', true);
 			expect(data).to.have.property('udp_forwarding', true);
 			expect(data).to.have.property('enable_proxy_protocol', true);
+		});
+	});
+
+	it('Should be able to send PROXY protocol to the forwarding host of a Stream', () => {
+		cy.task('backendApiPost', {
+			token: token,
+			path:  '/api/nginx/streams',
+			data:  {
+				incoming_port: 1505,
+				forwarding_host: '127.0.0.1',
+				forwarding_port: 80,
+				certificate_id: 0,
+				meta: {},
+				tcp_forwarding: true,
+				udp_forwarding: false,
+				send_proxy_protocol: true
+			}
+		}).then((data) => {
+			cy.validateSwaggerSchema('post', 201, '/nginx/streams', data);
+			expect(data).to.have.property('id');
+			expect(data.id).to.be.greaterThan(0);
+			expect(data).to.have.property('enable_proxy_protocol', false);
+			expect(data).to.have.property('send_proxy_protocol', true);
 		});
 	});
 

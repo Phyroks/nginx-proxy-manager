@@ -279,3 +279,5 @@ If you are using PROXY protocol support for any proxy host or stream you will ne
 ```
 
 NPM will still listen on ports `80` and `443` for proxy hosts and streams where the PROXY protocol option has not been enabled.
+
+Streams can also send the PROXY protocol header to their forwarding host, so the service behind NPM sees the real client IP. This is what game server proxies such as Velocity, BungeeCord or a Minecraft server with `proxy-protocol` enabled expect. Turn on "Send PROXY Protocol to forward host" on the stream and enable PROXY protocol on the service as well: a service that doesn't expect the header will reject the connection. This only applies to TCP forwarding.

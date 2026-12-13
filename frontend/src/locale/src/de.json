@@ -782,6 +782,9 @@
 	"streams.count": {
 		"defaultMessage": "{count} {count, plural, one {Stream} other {Streams}}"
 	},
+	"streams.send-proxy-protocol": {
+		"defaultMessage": "PROXY-Protokoll an Ziel-Host senden (TCP)"
+	},
 	"streams.tcp": {
 		"defaultMessage": "TCP"
 	},

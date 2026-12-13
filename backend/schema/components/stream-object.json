@@ -13,7 +13,8 @@
 		"udp_forwarding",
 		"enabled",
 		"meta",
-		"enable_proxy_protocol"
+		"enable_proxy_protocol",
+		"send_proxy_protocol"
 	],
 	"additionalProperties": false,
 	"properties": {
@@ -73,6 +74,11 @@
 		},
 		"enable_proxy_protocol": {
 			"description": "Enable PROXY Protocol support",
+			"type": "boolean",
+			"example": false
+		},
+		"send_proxy_protocol": {
+			"description": "Send the PROXY Protocol header to the forwarding host (TCP only)",
 			"type": "boolean",
 			"example": false
 		},

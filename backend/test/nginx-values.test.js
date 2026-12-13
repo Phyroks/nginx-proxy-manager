@@ -498,6 +498,18 @@ describe("rendered templates", () => {
 		assert.deepEqual(shape(stmts), ["real_ip_header/1"]);
 	});
 
+	it("stream sends the PROXY protocol header upstream only for TCP and only when asked", async () => {
+		const sends = async (o) =>
+			parseNginx(await render("stream.conf", { ...streamCtx("backend"), ...o }))
+				.filter((s) => s.name === "server")
+				.map((s) => s.block.some((d) => d.name === "proxy_protocol" && d.args.join(" ") === "on"));
+		// one TCP server, then one UDP server
+		assert.deepEqual(await sends({ send_proxy_protocol: true }), [true, false]);
+		assert.deepEqual(await sends({ send_proxy_protocol: 1 }), [true, false]);
+		assert.deepEqual(await sends({ send_proxy_protocol: false }), [false, false]);
+		assert.deepEqual(await sends({}), [false, false]);
+	});
+
 	it("location path renders as the location's own arguments", async () => {
 		for (const v of cases.locationPath.valid) {
 			const loc = find(parseNginx(await render("_location.conf", locationCtx("path")(v))), "location");

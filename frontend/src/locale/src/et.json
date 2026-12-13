@@ -794,6 +794,9 @@
 	"streams.count": {
 		"defaultMessage": "{count} {count, plural, one {voog} other {voogu}}"
 	},
+	"streams.send-proxy-protocol": {
+		"defaultMessage": "Saada PROXY-protokoll sihthostile (TCP)"
+	},
 	"streams.tcp": {
 		"defaultMessage": "TCP"
 	},

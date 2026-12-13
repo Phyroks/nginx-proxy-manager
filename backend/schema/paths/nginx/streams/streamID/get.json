@@ -43,6 +43,7 @@
 								},
 								"enabled": true,
 								"enable_proxy_protocol": false,
+								"send_proxy_protocol": false,
 								"certificate_id": 0
 							}
 						}
