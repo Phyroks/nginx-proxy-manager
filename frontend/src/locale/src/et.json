@@ -447,7 +447,7 @@
 		"defaultMessage": "Puhverda failid"
 	},
 	"host.flags.enable-proxy-protocol": {
-		"defaultMessage": "Enable PROXY Protocol"
+		"defaultMessage": "Luba PROXY-protokoll"
 	},
 	"host.flags.preserve-path": {
 		"defaultMessage": "Säilita tee"
@@ -465,7 +465,7 @@
 		"defaultMessage": "Skeem"
 	},
 	"host.load-balancer-ip": {
-		"defaultMessage": "Load balancer or TCP proxy IP / CIDR range"
+		"defaultMessage": "Koormusjaoturi või TCP-puhverserveri IP / CIDR-vahemik"
 	},
 	"hosts": {
 		"defaultMessage": "Hostid"

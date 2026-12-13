@@ -447,7 +447,7 @@
 		"defaultMessage": "Bộ nhớ đệm tài nguyên"
 	},
 	"host.flags.enable-proxy-protocol": {
-		"defaultMessage": "Enable PROXY Protocol"
+		"defaultMessage": "Bật giao thức PROXY"
 	},
 	"host.flags.preserve-path": {
 		"defaultMessage": "Giữ nguyên đường dẫn"
@@ -465,7 +465,7 @@
 		"defaultMessage": "Giao thức"
 	},
 	"host.load-balancer-ip": {
-		"defaultMessage": "Load balancer or TCP proxy IP / CIDR range"
+		"defaultMessage": "IP / dải CIDR của bộ cân bằng tải hoặc proxy TCP"
 	},
 	"hosts": {
 		"defaultMessage": "Máy chủ"
