@@ -205,6 +205,11 @@ const cases = {
 		injections: ["::1%x; allow all", "::1%x\nallow all", "1.2.3.4; allow all"],
 		rejected: ["fe80::1%eth0", "s::1", "1.2.3.4/33", "::ffff:1d.1.1.1"],
 	},
+	loadBalancerIp: {
+		valid: ["10.0.9.3", "10.0.0.0/8", "::1", "2001:db8::/32"],
+		injections: ["10.0.0.1; include /etc/passwd", "10.0.0.1;\nreturn 200 x", "10.0.0.1 } server { listen 9999"],
+		rejected: ["all", "10.0.0.1 10.0.0.2", "1.2.3.4/33", "lb.example.com", "unix:"],
+	},
 	accessUsername: {
 		valid: ["admin", "john smith", "ü"],
 		injections: [],
@@ -220,6 +225,8 @@ const checkers = {
 	streamHost: isValidStreamHost,
 	domainName: (v) => isValid("domainName", v),
 	clientAddress: isValidClientAddress,
+	// The schema takes the client address rules without "all", which set_real_ip_from doesn't know
+	loadBalancerIp: (v) => v !== "all" && isValidClientAddress(v),
 	accessUsername: (v) => isValid("accessUsername", v),
 };
 
@@ -307,6 +314,10 @@ describe("API request validation", async () => {
 			["/nginx/proxy-hosts/{hostID}", "put", (v) => ({ locations: [location({ forward_host: v })] })],
 		],
 		forwardPath: [["/nginx/proxy-hosts/{hostID}", "put", (v) => ({ locations: [location({ forward_path: v })] })]],
+		loadBalancerIp: [
+			["/nginx/proxy-hosts", "post", (v) => proxyHost({ enable_proxy_protocol: true, load_balancer_ip: v })],
+			["/nginx/proxy-hosts/{hostID}", "put", (v) => ({ load_balancer_ip: v })],
+		],
 		redirectDomain: [
 			["/nginx/redirection-hosts", "post", (v) => redirection({ forward_domain_name: v })],
 			["/nginx/redirection-hosts/{hostID}", "put", (v) => ({ forward_domain_name: v })],
@@ -363,6 +374,7 @@ describe("API request validation", async () => {
 		assert.equal(ph.domain_names.items.pattern, patterns.domainName);
 		assert.equal(body("/nginx/certificates", "post").properties.domain_names.items.pattern, patterns.domainName);
 		assert.equal(ph.forward_host.pattern, patterns.forwardHost);
+		assert.equal(ph.load_balancer_ip.oneOf[2].pattern, patterns.clientIpv6);
 		assert.equal(loc.path.pattern, patterns.locationPath);
 		assert.equal(loc.forward_host.pattern, patterns.forwardHost);
 		assert.equal(loc.forward_path.pattern, patterns.forwardPath);
@@ -447,6 +459,9 @@ describe("rendered templates", () => {
 		streamHost: [["stream.conf", streamCtx, "backend"]],
 		domainName: [["proxy_host.conf", (v) => proxyCtx("domain_names")([v]), "example.com"]],
 		clientAddress: [["_access.conf", accessCtx, "10.0.0.1"]],
+		loadBalancerIp: [
+			["_proxy_protocol.conf", (v) => ({ enable_proxy_protocol: true, load_balancer_ip: v }), "10.0.0.1"],
+		],
 	};
 
 	for (const [name, list] of Object.entries(targets)) {
@@ -475,6 +490,13 @@ describe("rendered templates", () => {
 			});
 		}
 	}
+
+	it("PROXY protocol without a load balancer IP renders no empty set_real_ip_from", async () => {
+		const stmts = parseNginx(
+			await render("_proxy_protocol.conf", { enable_proxy_protocol: true, load_balancer_ip: "" }),
+		);
+		assert.deepEqual(shape(stmts), ["real_ip_header/1"]);
+	});
 
 	it("location path renders as the location's own arguments", async () => {
 		for (const v of cases.locationPath.valid) {
@@ -542,6 +564,9 @@ describe("render-time check (rows saved before validation)", () => {
 		}
 		for (const v of cases.domainName.injections) {
 			refuse("dead_host", host({ domain_names: [v] }), "domain name");
+		}
+		for (const v of cases.loadBalancerIp.injections) {
+			refuse("proxy_host", host({ load_balancer_ip: v }), "load balancer IP");
 		}
 		for (const v of cases.clientAddress.injections) {
 			refuse("proxy_host", host({ access_list: { clients: [{ directive: "allow", address: v }] } }), "address");

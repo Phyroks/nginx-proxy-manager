@@ -112,6 +112,9 @@ export const assertHostRenderable = (hostType, host) => {
 
 	if (hostType === "proxy_host") {
 		check(isTokenSafe(host.forward_host), "forward host", host.forward_host);
+		if (host.load_balancer_ip) {
+			check(isTokenSafe(host.load_balancer_ip), "load balancer IP", host.load_balancer_ip);
+		}
 		assertAccessListRenderable(label, host.access_list);
 		for (const loc of host.locations || []) {
 			// The path is several tokens (modifier, then a quoted or unquoted URI): its rule is the
